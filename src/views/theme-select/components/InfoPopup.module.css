@@ -1,0 +1,57 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.popup {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    padding: 3rem;
+    border-radius: var(--radius);
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    color: var(--text-main);
+}
+
+.iconWrapper {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.popup h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.popup p {
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.8;
+    margin-bottom: 2rem;
+}
+
+.confirmBtn {
+    background: var(--primary);
+    color: var(--surface-color);
+    border: none;
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+    width: 100%;
+}
+
+.confirmBtn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}

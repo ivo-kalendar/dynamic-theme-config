@@ -1,0 +1,37 @@
+/* views/theme-config/components/AddConfigCard.module.css */
+
+.addCard {
+    border: 2px dashed var(--border-color);
+    background: transparent;
+    border-radius: 12px;
+    min-height: 100px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.8;
+    user-select: none;
+}
+
+.addCard:hover {
+    opacity: 1;
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary), transparent 95%);
+}
+
+.plusIcon {
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+}
+
+.label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
