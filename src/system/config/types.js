@@ -40,7 +40,7 @@
 /**
  * @typedef {Object} User
  * @property {string} _id
- * @property {string|null} _selected_theme
+ * @property {string} _selected_theme
  * @property {string} name
  * @property {"admin" | "customer"} role
  * @property {number} theme_version

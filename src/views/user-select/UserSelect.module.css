@@ -5,12 +5,12 @@
     padding: 0 1.5rem;
     display: flex;
     flex-direction: column;
-    min-height: calc(100vh - 150px);
 }
 
 .header {
     text-align: center;
-    margin-bottom: 4.5rem;
+    margin-top: 2rem;
+    margin-bottom: 4rem;
     animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -72,11 +72,7 @@
 }
 
 @media (max-width: 480px) {
-    .pageContainer {
-        padding: 3rem 1.25rem;
-    }
-
     .header {
-        margin-bottom: 2.5rem;
+        margin-bottom: 2rem;
     }
 }

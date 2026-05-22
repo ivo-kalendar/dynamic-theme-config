@@ -43,6 +43,6 @@ export function useSetDefaultTheme() {
 /** select a theme for the currently logged in user and save the selection in local storage and state */
 export function useSelectTheme() {
     const dispatch = useGlobalDispatch();
-    /** @param {string} theme_id - the id of the theme to be selected */
-    return (theme_id) => dispatch({ type: Action.SELECT_THEME, payload: theme_id });
+    /** @param {string} [theme_id] - the id of the theme to be selected */
+    return (theme_id = "") => dispatch({ type: Action.SELECT_THEME, payload: theme_id });
 }

@@ -2,12 +2,15 @@
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 2rem;
-    min-height: 100vh;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - var(--nav-height) - var(--footer-height));
 }
 
 .header {
-    margin-bottom: 3.5rem;
+    margin-top: 2rem;
+    margin-bottom: 4rem;
     border-left: 4px solid var(--primary);
     padding-left: 1.5rem;
 }
@@ -29,17 +32,20 @@
 
 .themeGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 2rem;
     align-items: start;
 }
 
 @media (max-width: 768px) {
-    .pageContainer {
-        padding: 2rem 1rem;
-    }
-
     .themeGrid {
         grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .header {
+        margin-bottom: 2rem;
     }
 }

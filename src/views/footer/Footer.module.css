@@ -1,8 +1,9 @@
 .footer {
-    padding: 1rem 1.5rem;
+    padding: 0.7rem 1.5rem;
     background: var(--surface-color);
     border-top: 1px solid var(--border-color);
     margin-top: auto;
+    height: var(--footer-height)
 }
 
 .container {
@@ -21,6 +22,9 @@
 }
 
 @media (min-width: 768px) {
+    .footer {
+        padding: 1rem 1.5rem;
+    }
     .container {
         flex-direction: row;
         justify-content: space-between;

@@ -21,7 +21,7 @@ export default function InfoPopup() {
                 title: "Theme Unavailable",
                 message: "The theme you previously selected has been removed. Reverting to default.",
                 onConfirm: () => {
-                    selectTheme(default_theme._id);
+                    selectTheme();
                     setPopupContent(null);
                 }
             });

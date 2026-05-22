@@ -1,10 +1,14 @@
 .devContainer {
-    min-height: 80vh;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 2rem;
+    min-height: calc(100dvh - var(--nav-height) - var(--footer-height));
 }
 
 .contentWrapper {

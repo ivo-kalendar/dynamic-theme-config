@@ -109,7 +109,9 @@ export default (state, action) => {
             const themes = state.themes.length ? state.themes : JSON.parse(localStorage.getItem(Colections.THEMES) || "[]");
 
             const selected_theme = themes.find(theme => theme._id === action.payload);
-            const theme_version = selected_theme ? selected_theme.version : 1;
+            const default_theme = themes.find(theme => theme.default) || themes[0];
+
+            const theme_version = selected_theme ? selected_theme.version : default_theme.version;
 
             /** @type {User | null} */ let selected_user = null
             const updated_users = users.map((user) => {
@@ -123,6 +125,7 @@ export default (state, action) => {
 
             if (!selected_user) return state; // No user selected, no update // maybe i can log something?
             localStorage.setItem(Colections.USERS, JSON.stringify(updated_users));
+            localStorage.setItem(_SELECTED_USER, JSON.stringify(selected_user));
             return { ...state, selected_user }
         }
 
