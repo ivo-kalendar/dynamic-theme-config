@@ -1,18 +1,18 @@
 import { useEffect } from "react";
-import { Navigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useGlobalState } from "~/system/utils/hooks/useGlobal"
 import { useGetAllUsers } from "~/system/utils/hooks/useUserActions";
 import UserSelect from "~/views/user-select/UserSelect";
 
 export default function UserSelectRoute() {
     const { users, selected_user } = useGlobalState();
-    if (selected_user) return <Navigate to="/" replace />;
-
+    const navigate = useNavigate();
     const getAllUsers = useGetAllUsers();
 
     useEffect(() => {
-        getAllUsers();
-    }, []);
+        if (!selected_user) getAllUsers();
+        else navigate("/");
+    }, [selected_user]);
 
     return <UserSelect users={users} />
 }

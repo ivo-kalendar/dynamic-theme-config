@@ -1,0 +1,5 @@
+1. da se dodade opcija da se editira ime na korisnik vo user-select
+2. da se menuva dinamicno temata na logiran korisnik na celiot screen
+3. da se namesti propagacija na kartickite vo theme config da slusa samo eden event
+4. da se napravi funkcija focusCard na propagacijata na kartickite vo themes config,
+    taka sto koga ke ja kliknes kartickata se fokusira, kaj i da kliknes nastrana se defokusira
