@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { useSyncUser } from "~/system/utils/hooks/useUserActions";
 import Footer from "~/views/footer/Footer";
 import Navbar from "~/views/navbar/Navbar";
+import { useGetSelectedInlineStyles } from "~/system/utils/hooks/useThemeActions.js";
 
 export default function MainLayout() {
     const [isInitialized, setIsInitialized] = useState(false);
@@ -15,6 +16,7 @@ export default function MainLayout() {
     const { selected_user } = useGlobalState()
 
     const is_dev_mode = Constants.WEBSITE_IN_DEVELOPMENT;
+    const themeStyles = useGetSelectedInlineStyles();
 
     useEffect(() => {
         if (!is_dev_mode) {
@@ -45,7 +47,7 @@ export default function MainLayout() {
     return (
         <>
             <Navbar />
-            <main className="app-container">
+            <main className="app-container" style={themeStyles}>
                 <PageTransition /> {/* во транзицијата е Outlet */}
             </main>
             <Footer />

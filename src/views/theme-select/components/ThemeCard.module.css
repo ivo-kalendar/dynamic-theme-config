@@ -52,6 +52,7 @@
 
 .cardInfo {
     padding: 1.5rem;
+    background: var(--default-nav-bg-color);
 }
 
 .themeName {
@@ -71,7 +72,8 @@
 }
 
 .defaultTag {
-    background: var(--border-color);
+    background: var(--default-border-color);
+    color: var(--default-text-main);
     padding: 0.2rem 0.5rem;
     border-radius: 4px;
 }

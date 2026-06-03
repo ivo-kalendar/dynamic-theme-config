@@ -1,5 +1,5 @@
 import { Action } from "../context/GlobalConfig";
-import { useGlobalDispatch } from "./useGlobal";
+import { useGlobalDispatch, useGlobalState } from "./useGlobal";
 
 /** get all themes from local storage to state */
 export function useGetAllThemes() {
@@ -46,3 +46,58 @@ export function useSelectTheme() {
     /** @param {string} [theme_id] - the id of the theme to be selected */
     return (theme_id = "") => dispatch({ type: Action.SELECT_THEME, payload: theme_id });
 }
+
+/** get the inline styles for the currently selected theme */
+export function useGetSelectedInlineStyles() {
+    const { selected_user, themes = [] } = useGlobalState();
+
+    const selected_theme = themes.find((theme) => {
+        if (!selected_user?._selected_theme) return theme.default;
+        return theme._id === selected_user._selected_theme
+    })
+
+    if (!selected_theme) return;
+
+    const bgRgb = hexToRgbString(selected_theme.background);
+    const textRgb = hexToRgbString(selected_theme.text);
+    const accentRgb = hexToRgbString(selected_theme.selected_option);
+
+    return {
+        "--bg-color": `rgba(${bgRgb}, 0.62)`,
+        "--nav-bg-color": `rgba(${bgRgb}, 0.31)`,
+        "--surface-color": `rgba(${bgRgb}, 0.90)`,
+
+        "--text-main": `rgba(${textRgb}, 1)`,
+        "--text-muted": `rgba(${textRgb}, 0.7)`,
+
+        "--primary": `rgba(${accentRgb}, 1)`,
+        "--primary-hover": `rgba(${accentRgb}, 0.85)`,
+        "--accent": `rgba(${accentRgb}, 1)`,
+
+        "--border-color": `rgba(${textRgb}, 0.2)`,
+        
+        backgroundColor: "var(--bg-color)",
+        color: "var(--text-main)",
+        transition: "all 0.4s ease" 
+    };
+}
+
+
+/** 
+ * Convert hex to rgb string 
+ * @param {string} hex
+ * @returns {string}
+ */
+function hexToRgbString(hex) {
+    hex = hex.replace(/^#/, '');
+    
+    if (hex.length === 3) {
+        hex = hex.split('').map(char => char + char).join('');
+    }
+    
+    const r = parseInt(hex.substring(0, 2), 16);
+    const g = parseInt(hex.substring(2, 4), 16);
+    const b = parseInt(hex.substring(4, 6), 16);
+    
+    return `${r}, ${g}, ${b}`;
+};

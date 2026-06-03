@@ -1,10 +1,11 @@
 .footer {
     padding: 0.7rem 1.5rem;
-    background: var(--surface-color);
-    border-top: 1px solid var(--border-color);
+    background: linear-gradient(var(--default-nav-bg-color), var(--default-nav-bg-color)), var(--surface-color);
+    border-top: 1px solid var(--default-border-color);
     margin-top: auto;
-    height: var(--footer-height)
+    height: var(--footer-height);
 }
+
 
 .container {
     max-width: 1200px;
@@ -12,7 +13,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: var(--text-muted);
+    color: var(--default-text-muted);
     flex-direction: column;
     font-size: 0.85rem;
 }

@@ -3,13 +3,15 @@ import clsx from "clsx";
 import { useGlobalState } from "~/system/utils/hooks/useGlobal";
 import { useLogOut } from "~/system/utils/hooks/useUserActions";
 import styles from "./Navbar.module.css";
+import { useGetSelectedInlineStyles } from "~/system/utils/hooks/useThemeActions.js";
 
 export default function Navbar() {
     const { selected_user } = useGlobalState();
     const logOut = useLogOut();
+    const themeStyles = useGetSelectedInlineStyles();
 
     return (
-        <nav className={styles.navbar}>
+        <nav className={styles.navbar} style={themeStyles}>
             <div className={clsx(styles.container, !selected_user && styles.centered)}>
 
                 {!selected_user ? (

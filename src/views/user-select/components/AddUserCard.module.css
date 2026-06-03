@@ -1,6 +1,6 @@
 .addCard {
-    border: 2px dashed var(--border-color);
-    border-radius: var(--radius);
+    border: 2px dashed var(--default-border-color);
+    border-radius: var(--default-radius);
     padding: 2rem;
     display: flex;
     flex-direction: column;
@@ -8,18 +8,18 @@
     justify-content: center;
     gap: 1rem;
     cursor: pointer;
-    /* transition: all var(--transition-fast); */
+    /* transition: all var(--default-transition-fast); */
     min-height: 180px;
 }
 
 .addCard:hover {
-    border-color: var(--primary);
+    border-color: var(--default-primary);
     background: #f0f7ff;
 }
 
 .plusIcon {
     font-size: 2.5rem;
-    color: var(--text-muted);
+    color: var(--default-text-muted);
     font-weight: 300;
     line-height: 1;
 }
@@ -27,10 +27,10 @@
 .label {
     font-size: 0.9rem;
     font-weight: 600;
-    color: var(--text-muted);
+    color: var(--default-text-muted);
 }
 
 .addCard:hover .plusIcon,
 .addCard:hover .label {
-    color: var(--primary);
+    color: var(--default-primary);
 }

@@ -3,14 +3,27 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
 
-    --bg-color: #f8fafc;
-    --surface-color: #ffffff;
-    --text-main: #0f172a;
-    --text-muted: #64748b;
-    --primary: #3b82f6;
-    --primary-hover: #2563eb;
-    --accent: #10b981;
-    --border-color: #e2e8f0;
+
+    --default-bg-color: rgba(248, 250, 252, 1);
+    --default-nav-bg-color: rgba(248, 250, 252, 0.7);
+    --default-surface-color: rgba(255, 255, 255, 1);
+    --default-text-main: rgba(15, 23, 42, 1);
+    --default-text-muted: rgba(100, 116, 139, 0.7);
+    --default-primary: rgba(59, 130, 246, 1);
+    --default-primary-hover: rgba(37, 99, 235, 1);
+    --default-accent: rgba(16, 185, 129, 1);
+    --default-border-color: rgba(226, 232, 240, 1);
+
+
+    --bg-color: var(--default-bg-color);
+    --surface-color: var(--default-surface-color);
+    --text-main: var(--default-text-main);
+    --text-muted: var(--default-text-muted);
+    --primary: var(--default-primary:)
+    --primary-hover: var(--default-primary-hover);
+    --accent: var(--default-accent:)
+    --border-color: var(--default-border-color);
+
 
     --nav-height: 64px;
     --footer-height: 64px;
@@ -39,8 +52,8 @@ html {
 
 body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-main);
+    background-color: var(--default-bg-color);
+    color: var(--default-text-main);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
@@ -75,7 +88,7 @@ h3 {
 
 
 .link {
-    color: var(--primary);
+    color: var(--default-primary);
     text-decoration: none;
     font-weight: 700;
     position: relative;
@@ -91,14 +104,14 @@ h3 {
     height: 2px;
     bottom: -2px;
     left: 0;
-    background-color: var(--primary);
+    background-color: var(--default-primary);
     transform: scaleX(0);
     transform-origin: bottom right;
     transition: transform 0.3s ease-out;
 }
 
 .link:hover {
-    color: var(--primary-hover);
+    color: var(--default-primary-hover);
 }
 
 .link:hover::after {

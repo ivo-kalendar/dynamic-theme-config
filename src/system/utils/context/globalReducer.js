@@ -114,18 +114,21 @@ export default (state, action) => {
             const theme_version = selected_theme ? selected_theme.version : default_theme.version;
 
             /** @type {User | null} */ let selected_user = null
-            const updated_users = users.map((user) => {
+            /** @type {User[]} */ const updated_users = []
+
+            for (let i = 0; i < users.length; i++) {
+                const user = users[i];
                 if (user._id === state.selected_user?._id) {
                     user._selected_theme = action.payload;
-                    user.theme_version = theme_version
+                    user.theme_version = theme_version;
                     selected_user = user;
                 }
-                return user;
-            });
+                updated_users.push(user)
+            }
 
             if (!selected_user) return state; // No user selected, no update // maybe i can log something?
             localStorage.setItem(Colections.USERS, JSON.stringify(updated_users));
-            localStorage.setItem(_SELECTED_USER, JSON.stringify(selected_user));
+            localStorage.setItem(_SELECTED_USER, selected_user._id);
             return { ...state, selected_user }
         }
 
@@ -133,15 +136,22 @@ export default (state, action) => {
             /** @type {User[]} */
             const users = JSON.parse(localStorage.getItem(Colections.USERS) || "[]");
             const selected_user = users.find(user => user._id === action.payload) || null;
-            localStorage.setItem(_SELECTED_USER, JSON.stringify(selected_user));
+            if (!selected_user) return state;
+
+            localStorage.setItem(_SELECTED_USER, selected_user?._id);
             const title = selected_user ? `DTC | ${selected_user.name}` : "Dynamic Theme Configuration";
             document.title = title;
             return { ...state, selected_user }
         }
 
         case State.Action.SYNC_USER: {
-            /** @type {User|null} */
-            const selected_user = JSON.parse(localStorage.getItem(_SELECTED_USER) || "null");
+            const _user_id = localStorage.getItem(_SELECTED_USER);
+            if (!_user_id) return state;
+
+            /** @type {User[]} */
+            const users = JSON.parse(localStorage.getItem(Colections.USERS) || "[]");
+            const selected_user = users.find(user => user._id === _user_id) || null;
+
             const title = selected_user ? `DTC | ${selected_user.name}` : "Dynamic Theme Configuration";
             document.title = title;
             return { ...state, selected_user }

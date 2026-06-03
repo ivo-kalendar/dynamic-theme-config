@@ -1,9 +1,8 @@
 .navbar {
     width: 100%;
-    /* height: 64px; */
     height: var(--nav-height);
-    background: var(--surface-color);
-    border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(var(--default-nav-bg-color), var(--default-nav-bg-color)), var(--surface-color);
+    border-bottom: 1px solid var(--default-border-color);
     display: flex;
     align-items: center;
     position: sticky;
@@ -34,7 +33,7 @@
 }
 
 .active {
-    color: var(--primary) !important;
+    color: var(--default-primary) !important;
 }
 
 .active::after {
@@ -66,7 +65,7 @@
 .appTitle {
     font-size: 1.25rem;
     font-weight: 700;
-    color: var(--text-main);
+    color: var(--default-text-main);
     letter-spacing: -0.5px;
     text-align: center;
     animation: fadeIn 0.5s ease-out;
